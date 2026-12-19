@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleFit — Каталог</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body data-page="catalog">
+
+<main class="container">
+  <h1 class="page-title" id="pageTitle">Все товары</h1>
+
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Поиск..." oninput="renderCatalog()" style="min-width:200px;">
+    <select id="categorySelect" onchange="onCategoryChange()"></select>
+    <select id="subcategorySelect" onchange="renderCatalog()"></select>
+    <select id="colorSelect" onchange="renderCatalog()"></select>
+    <input type="number" id="priceFrom" placeholder="Цена от" style="width:110px;" oninput="renderCatalog()">
+    <input type="number" id="priceTo" placeholder="до" style="width:110px;" oninput="renderCatalog()">
+    <button class="btn-secondary" onclick="location.reload()">Сбросить</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/size.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleFit — Вход администратора</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body class="auth-background" data-page="admin-login">
+
+<a href="index.html" class="auth-back-link">← Вернуться в магазин</a>
+
+<div class="auth-card wide" style="border: 3px solid #e74c3c;">
+  <div style="text-align:center;">
+    <div style="font-size:56px;">🛡️</div>
+    <div class="auth-logo" style="background:linear-gradient(90deg,#c0392b,#e74c3c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Админ-панель</div>
+    <div class="auth-title">Вход только для администратора</div>
+  </div>
+
+  <input type="email" id="adminEmail" placeholder="Email администратора">
+  <input type="password" id="adminPass" placeholder="Пароль">
+
+  <button class="auth-btn" style="background:linear-gradient(135deg,#c0392b,#e74c3c);" onclick="doAdminLogin()">
+    Войти как администратор
+  </button>
+
+  <div id="adminError" class="auth-hint" style="text-align:center;"></div>
+
+  <div class="auth-divider"><span>демо-доступ</span></div>
+  <div class="auth-demo-box">
+    <b>Email:</b> admin@stylefit.ru<br>
+    <b>Пароль:</b> admin123
+  </div>
+
+  <div class="auth-links">
+    <a href="login.html">← Обычный вход для покупателя</a>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/size.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+<script>
+function doAdminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const pass  = document.getElementById("adminPass").value;
+  const errBox = document.getElementById("adminError");
+  errBox.style.display = "none";
+  if (!email || !pass) {
+    errBox.textContent = "Введите email и пароль";
+    errBox.style.display = "block";
+    return;
+  }
+  if (email !== ADMIN_CREDENTIALS.email || pass !== ADMIN_CREDENTIALS.password) {
+    errBox.textContent = "❌ Неверный email или пароль администратора";
+    errBox.style.display = "block";
+    return;
+  }
+  Store.setUser({ id: 0, email, name: ADMIN_CREDENTIALS.name, role: "ADMIN" });
+  location.href = "admin.html";
+}
+</script>
+</body>
+</html>
